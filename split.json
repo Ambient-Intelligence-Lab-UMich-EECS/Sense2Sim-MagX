@@ -1,0 +1,282 @@
+{
+  "from": {
+    "file": "/tmp/sw-site-dCEXkY/page/index.html",
+    "bytes": 47564962,
+    "sha256": "0cbfd061e109ce72b5ec8182ffc005ca75cdba307863c0fc79b2f105f41b14e8"
+  },
+  "page": {
+    "path": "index.html",
+    "bytes": 1551219,
+    "sha256": "0e5d59943d3577ce5e551cb6d80130722038f582cab51b72b0d4ede8a77c2f70"
+  },
+  "library": "/nfs/turbo/coe-kesuniot1/senseweaver/library/current",
+  "kb": "/nfs/turbo/coe-kesuniot1/senseweaver/bench/magx-a89-2026-11-30/kit/kb/kb.json",
+  "files": [
+    {
+      "path": "library/HUM-hand_right.txt",
+      "type": "text/plain",
+      "kind": "library",
+      "id": "HUM-hand_right",
+      "glb": {
+        "bytes": 54244,
+        "sha256": "e1bc7e3e0aea714d854b92d50cc801f52e888111e0f5d90c9b6e882627b69209"
+      },
+      "library": "model.glb",
+      "bytes": 72328,
+      "sha256": "c5057cca8cd1581161c140f6bfd0acdb91cf19f27f6c35bf888c919f36d46557"
+    },
+    {
+      "path": "library/W37.txt",
+      "type": "text/plain",
+      "kind": "library",
+      "id": "W37",
+      "glb": {
+        "bytes": 34720,
+        "sha256": "b83395b0e816ba9f05fb8c1468a3eb12301feba2b6341e4bc92876448cb6eaaf"
+      },
+      "library": "model.glb",
+      "bytes": 46296,
+      "sha256": "7cab4421d772455e80b7ef01a991960642a8b518d933d541fc90ce7df9d64c08"
+    },
+    {
+      "path": "library/OBJ-arduino_uno_2.txt",
+      "type": "text/plain",
+      "kind": "library",
+      "id": "OBJ-arduino_uno_2",
+      "glb": {
+        "bytes": 63944,
+        "sha256": "0813bb0d8f7a25db562d04b7ffb2faa081a768fe44fb60d344fad17f9afe01e2"
+      },
+      "library": "model.glb",
+      "bytes": 85260,
+      "sha256": "8e8a2d1b0de928604029e4bb24b0beb123a4bf35066a8eafe6a9166e947ae904"
+    },
+    {
+      "path": "library/S3D-mpu6050_gy521.txt",
+      "type": "text/plain",
+      "kind": "library",
+      "id": "S3D-mpu6050_gy521",
+      "glb": {
+        "bytes": 11184,
+        "sha256": "f750f755b86ea1b5397ddb690087c1457a04dc889b9062611da523150582a186"
+      },
+      "library": "model.glb",
+      "bytes": 14912,
+      "sha256": "6c1fc86244584ecad13bfa2b4f7050f9a91f06ced308ecb7e89ec6a751cf66bd"
+    },
+    {
+      "path": "library/OBJ-nikon_d6.txt",
+      "type": "text/plain",
+      "kind": "library",
+      "id": "OBJ-nikon_d6",
+      "glb": {
+        "bytes": 383284,
+        "sha256": "c6e7b4b7c28fe85d4ff341d9719ad3c45704251a450bf387b3124d55cfa073e2"
+      },
+      "library": "lod1.glb",
+      "bytes": 511048,
+      "sha256": "3af801de5e4785b62ef4b29ff9577ad8a25a9fe5d5c420fdf202cf751ce9c002"
+    },
+    {
+      "path": "library/HUM-adult.txt",
+      "type": "text/plain",
+      "kind": "library",
+      "id": "HUM-adult",
+      "glb": {
+        "bytes": 88872,
+        "sha256": "d350dc9b9589b2aa6cac536f75c1728a41a5ce4155e193871d45dc7cd0d3c47f"
+      },
+      "library": "lod1.glb",
+      "bytes": 118496,
+      "sha256": "8dec62a496d6d855e6d2d2ddc8e37862d4bbfd3c5eb006e509e0a7ccb27df683"
+    },
+    {
+      "path": "library/X78.txt",
+      "type": "text/plain",
+      "kind": "library",
+      "id": "X78",
+      "glb": {
+        "bytes": 129900,
+        "sha256": "3365f161fdd94571b736320adf267ff46110423f47b956fb8883503e1f050f39"
+      },
+      "library": "model.glb",
+      "bytes": 173200,
+      "sha256": "8d484c77c17c8c9f11553592b56f630193e6845fa38148b8e963795c0237a539"
+    },
+    {
+      "path": "media/fig-1.png",
+      "type": "image/png",
+      "kind": "media",
+      "id": "fig-1",
+      "bytes": 160268,
+      "sha256": "f494c8d25d6001ec13f578892de7da2e44a0e5f59d0d750e41cd5abf541cb554"
+    },
+    {
+      "path": "media/fig-2.png",
+      "type": "image/png",
+      "kind": "media",
+      "id": "fig-2",
+      "bytes": 53271,
+      "sha256": "a22175cb7f419f5880d1eab0e0e9fd77445cb65df696d54a84c2acebdb40ac6c"
+    },
+    {
+      "path": "media/fig-3.png",
+      "type": "image/png",
+      "kind": "media",
+      "id": "fig-3",
+      "bytes": 49465,
+      "sha256": "6ce08b77c771ae00f03286c02e8239cabd74a339d962655ca5b59d2642a7f4ba"
+    },
+    {
+      "path": "media/fig-4.png",
+      "type": "image/png",
+      "kind": "media",
+      "id": "fig-4",
+      "bytes": 25977,
+      "sha256": "2f4cbf311da30e48e094328c23a652c7d1c4394696adf2f5cbe05c7be1004677"
+    },
+    {
+      "path": "media/fig-5.png",
+      "type": "image/png",
+      "kind": "media",
+      "id": "fig-5",
+      "bytes": 153930,
+      "sha256": "949ddb9ae40eda4944f30d6062557052ab9516d069c3cc10778098a2a48737bf"
+    },
+    {
+      "path": "media/fig-6.png",
+      "type": "image/png",
+      "kind": "media",
+      "id": "fig-6",
+      "bytes": 15822,
+      "sha256": "0424475e7a1eb2d140db7188195bc084c76a6ac24129fbb720aa421c596b4131"
+    },
+    {
+      "path": "media/fig-7.png",
+      "type": "image/png",
+      "kind": "media",
+      "id": "fig-7",
+      "bytes": 74903,
+      "sha256": "0e52df58a856b7e9a05a1a0d8b69d4c934d59a4c6e444c3677ed008778007e73"
+    },
+    {
+      "path": "media/fig-8.png",
+      "type": "image/png",
+      "kind": "media",
+      "id": "fig-8",
+      "bytes": 154667,
+      "sha256": "3c1495bafe8e92831cb6c3ef63b0fa72d5a41e9122a584bf90516adc45c22d61"
+    },
+    {
+      "path": "media/fig-9.png",
+      "type": "image/png",
+      "kind": "media",
+      "id": "fig-9",
+      "bytes": 140870,
+      "sha256": "12d495a55e11bc66fe846de9a5aaefd50eb66f2550a8c7a6ba64627c7d62f944"
+    },
+    {
+      "path": "media/fig-10.png",
+      "type": "image/png",
+      "kind": "media",
+      "id": "fig-10",
+      "bytes": 27052,
+      "sha256": "1cd1dc0079d5272253a54a3f81f7aa94ecf7149ec3e4504adaac04eacd309708"
+    },
+    {
+      "path": "media/fig-11.png",
+      "type": "image/png",
+      "kind": "media",
+      "id": "fig-11",
+      "bytes": 31471,
+      "sha256": "0f2cf44aea6dc25b4166426e7de85425be8615115b59b0025c866b070f9d822e"
+    },
+    {
+      "path": "media/fig-12.png",
+      "type": "image/png",
+      "kind": "media",
+      "id": "fig-12",
+      "bytes": 249275,
+      "sha256": "edee0e5e70431856e247c4a6a88a121bb75aa205148898de54e1722c848c7204"
+    },
+    {
+      "path": "media/fig-13.png",
+      "type": "image/png",
+      "kind": "media",
+      "id": "fig-13",
+      "bytes": 168173,
+      "sha256": "53cf97a39ee86b80232065aa55793c0371e9dfa42b9f5365697799d6ac8ce675"
+    },
+    {
+      "path": "media/fig-14.png",
+      "type": "image/png",
+      "kind": "media",
+      "id": "fig-14",
+      "bytes": 119408,
+      "sha256": "86e9ef85ea53957c714f31ef161bdc12422bb66d98b5c20aaec7533d1f40d904"
+    },
+    {
+      "path": "media/fig-15.png",
+      "type": "image/png",
+      "kind": "media",
+      "id": "fig-15",
+      "bytes": 135641,
+      "sha256": "bceafffe45aef20d58eecd0562cc3b9aa7bdbffe29026a4ce93afeed62381aaa"
+    },
+    {
+      "path": "media/wrist.jpg",
+      "type": "image/jpeg",
+      "kind": "media",
+      "id": "wrist",
+      "bytes": 4342892,
+      "sha256": "0e6c3dad90d99ab118504a6506ffe4c74bb5fa9ccf0e8cbf3eee3465e45fc77e"
+    },
+    {
+      "path": "media/ar.jpg",
+      "type": "image/jpeg",
+      "kind": "media",
+      "id": "ar",
+      "bytes": 6504547,
+      "sha256": "113eaf2f95ced778b3324db498c7b7e1459c2c0e54e787763f3f7c83797e4445"
+    },
+    {
+      "path": "media/face.jpg",
+      "type": "image/jpeg",
+      "kind": "media",
+      "id": "face",
+      "bytes": 6740037,
+      "sha256": "5cb179f34bc582fdc1c2eaaf43ba1778e4f9ecfd7b580d6404ab503cf1edfeab"
+    },
+    {
+      "path": "media/capsule.jpg",
+      "type": "image/jpeg",
+      "kind": "media",
+      "id": "capsule",
+      "bytes": 13920596,
+      "sha256": "97cae3d7f6a282e6adadda58ff9daf757cb63a9c4f33e1d089dd88632935166a"
+    },
+    {
+      "path": "kg/exp-kg.json",
+      "type": "application/json",
+      "kind": "kg",
+      "id": "exp-kg",
+      "kb": true,
+      "bytes": 901840,
+      "sha256": "ccf604e7988b265fe9b22953a8f6c746b9ed452e6c3075d58b7599584bbbb4a0"
+    },
+    {
+      "path": "world/magx-body.glb.js",
+      "type": "text/javascript",
+      "kind": "world",
+      "bytes": 352239,
+      "sha256": "2377283576edccebf2b255f578c2e64d9c8ba328ad8e36500fa685a8b942d662"
+    },
+    {
+      "path": "about/assets.jpg",
+      "type": "image/jpeg",
+      "kind": "about",
+      "bytes": 255701,
+      "sha256": "a51c4183387e14b4b30743bf27ce09d141f5416df282c4171cdf4dd71a7e139f"
+    }
+  ]
+}
