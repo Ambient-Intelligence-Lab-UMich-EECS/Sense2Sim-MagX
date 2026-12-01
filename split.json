@@ -1,16 +1,16 @@
 {
   "from": {
-    "file": "/tmp/sw-site-dCEXkY/page/index.html",
-    "bytes": 47564962,
-    "sha256": "0cbfd061e109ce72b5ec8182ffc005ca75cdba307863c0fc79b2f105f41b14e8"
+    "file": "/tmp/sw-site-SmP6JS/page/index.html",
+    "bytes": 47546615,
+    "sha256": "a6699fe355d5f57cd6a7b6788efb2b08bc984a60c14e8af890bae55af7ce8ed9"
   },
   "page": {
     "path": "index.html",
-    "bytes": 1551219,
-    "sha256": "0e5d59943d3577ce5e551cb6d80130722038f582cab51b72b0d4ede8a77c2f70"
+    "bytes": 1532872,
+    "sha256": "16b5a4ba77322c142e7376d2f254fcd4eadf769d090d5f52ecfabd0eb4f17b22"
   },
   "library": "/nfs/turbo/coe-kesuniot1/senseweaver/library/current",
-  "kb": "/nfs/turbo/coe-kesuniot1/senseweaver/bench/magx-a89-2026-11-30/kit/kb/kb.json",
+  "kb": "/nfs/turbo/coe-kesuniot1/senseweaver/staging/2026-11-18-a61/kit85/kb/kb.json",
   "files": [
     {
       "path": "library/HUM-hand_right.txt",

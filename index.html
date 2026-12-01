@@ -1192,7 +1192,7 @@ body.nobar #dots { opacity: 0; pointer-events: none; }
 :is(#exp-kg, #exp-kg2) .uvlegend .ln.me { border-top-color: var(--uv-me); }
 :is(#exp-kg, #exp-kg2) .uvlegend .ln.d { border-top-style: dashed; }
 :is(#exp-kg, #exp-kg2) .uvlegend .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--uv-dot); }
-:is(#exp-kg, #exp-kg2) .uvlegend .dot.lit { background: var(--uv-me); box-shadow: 0 0 10px var(--uv-me); }
+:is(#exp-kg, #exp-kg2) .uvlegend .dot.lit { background: #fff; box-shadow: 0 0 10px rgba(255,255,255,.9); } /* (a lit star keeps its kind's colour and shines: the legend shows the shine, not one colour; a build's review, 2026-12-01) */
 :is(#exp-kg, #exp-kg2) .uvlegend .dot.node { background: var(--uv-node); }
 :is(#exp-kg, #exp-kg2) .uvlegend .ring { width: 12px; height: 12px; border-radius: 50%; border: 2px dashed var(--uv-gap); box-sizing: border-box; }
 /* arriving: the words come in once the view has started to move aside */
@@ -2063,10 +2063,7 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
   </div>
   <div class="toc" aria-label="Exploration mode">
     <div class="tocl">Explore Literature</div>
-    <div class="tocs">Similar Application</div>
-    <div class="tocg"><a class="tocrow lit" href="#exp-kg"><span class="tn">&#9678;</span><span class="tt"><b>Sensing Universe</b><small>Different papers, as a knowledge graph.</small></span></a><a class="tocrow lit" href="#exp-world"><span class="tn">&#8962;</span><span class="tt"><b>Sensing World</b><small>Different scenes, and their related papers.</small></span></a></div>
-    <div class="tocs">More Views</div>
-    <div class="tocg"><a class="tocrow lit" href="#exp-kg2" data-name="Sensing Universe: More Views"><span class="tn">&#9678;</span><span class="tt"><b>Sensing Universe</b><small>Citations, similar technique, and gaps.</small></span></a></div>
+    <div class="tocg"><a class="tocrow lit" href="#exp-kg"><span class="tn">&#9678;</span><span class="tt"><b>Sensing Universe</b><small>MagX among the sensing papers: citations, applications, techniques, gaps.</small></span></a></div>
     <div class="tocl">Explore Simulator</div>
     <div class="tocsets" style="--n:2"><div class="tocset check"><div class="tocs">Check the Paper</div><div class="tocg one"><a class="tocrow q" href="#sim-real"><span class="tn">1</span><span class="tt"><b>Real-to-Simulation Gap</b><small>How close is our simulation to the error MagX measured?</small></span></a><a class="tocrow q" href="#exp-ablation"><span class="tn">2</span><span class="tt"><b>Ablation study</b><small>What does each step of MagX's processing add?</small></span></a><a class="tocrow q" href="#exp-related"><span class="tn">3</span><span class="tt"><b>Comparison with related work</b><small>What would one magnetometer read, as TRing tracks a magnet?</small></span></a></div></div><div class="tocset beyond"><div class="tocs">Go Beyond the Paper</div><div class="tocg one"><a class="tocrow q" href="#exp-general"><span class="tn">4</span><span class="tt"><b>Generalization study</b><small>How far from the array can MagX still find the magnet?</small></span></a><a class="tocrow q" href="#exp-physics"><span class="tn">5</span><span class="tt"><b>Physical conditions</b><small>Which conditions change how far off MagX's fit is?</small></span></a><a class="tocrow q" href="#exp-array"><span class="tn">6</span><span class="tt"><b>Optimal array setup design</b><small>Where should the magnetometers go?</small></span></a></div></div></div>
     <div class="tocl">Done?</div>
@@ -2086,60 +2083,14 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
 </section>
 
 <!-- 25 · Sensing Universe -->
-<section class="slide" id="exp-kg" data-name="Sensing Universe" data-kind="kb" data-level="3" data-part="3 · Explore" data-home="explore" data-next="exp-world" data-tour="kb" data-marks="authors:close researchers:close downstream:close">
-  <div class="panel shown" data-panel="kg" style="left:0;top:0;width:1920px;height:1080px"><canvas></canvas></div>
-    <div class="uvtext one">
-      <div class="litrow"><div class="eyebrow">Explore Literature</div><a class="litjump" href="#exp-world"><i>&#8962;</i>Sensing World<em>&#8250;</em></a></div>
-      <h2>Sensing Universe</h2>
-      <p class="uvwhy" data-lens-only="problem"><b>Similar application, other solutions.</b> The papers that also track a hand or a finger shine brighter, each in its own cluster's colour.</p>
-      <div class="uvviews" role="group" aria-label="View" hidden><button type="button" data-lens="problem" aria-pressed="true" class="seen">Similar application</button></div>
-      <div class="uvcard">
-        <div class="k" data-uv="k"></div>
-        <div class="n"><b data-uv="name"></b><span data-uv="venue"></span></div>
-        <div class="t" data-uv="title"></div>
-        <div class="r"><span>Measures</span><b data-uv="reads"></b></div>
-        <div class="r"><span>Used for</span><b data-uv="app"></b></div>
-        <div class="btns"><a href="#" data-kg="open" target="_blank" rel="noopener">Open this paper in the knowledge base &#8599;</a><a href="#" data-kg="play" target="_blank" rel="noopener" hidden>Play its model &#9654;</a></div>
-      </div>
-      <a class="uvkb" href="#" data-kg="all" target="_blank" rel="noopener"><i>&#10022;</i><span>Explore the full Sensing Universe</span><em>&#8599;</em></a>
-    </div>
-    <div class="uvzoom" role="group" aria-label="Zoom"><button type="button" data-zoom="in" aria-label="Zoom in" title="Zoom in (or the wheel)">+</button><button type="button" data-zoom="out" aria-label="Zoom out" title="Zoom out">&#8722;</button><button type="button" data-zoom="fit" title="Frame the view again">Fit</button></div>
-    <div class="uvlegend" aria-hidden="true"></div>
-    <p class="uvai">This is generated by the Sense2Sim Skill and AI agent models. AI agents may make mistakes.</p>
-</section>
-
-<!-- 26 · Sensing World -->
-<section class="slide" id="exp-world" data-name="Sensing World" data-kind="world" data-level="3" data-part="3 · Explore" data-home="explore" data-next="exp-kg2" data-prev="exp-kg" data-tour="world" data-marks="public:close educators:close downstream:close">
-  <div class="text">
-    <div class="litrow"><a class="litjump back" href="#exp-kg"><em>&#8249;</em><i>&#9678;</i>Sensing Universe</a><a class="litjump" href="#exp-kg2"><i>&#9678;</i>More Views<em>&#8250;</em></a></div>
-    <h2>Sensing World</h2>
-    <div class="tabs wtabs" role="group" aria-label="Scene"><button type="button" data-tab="0">Body</button></div>
-    <div class="only wsc" data-only="0">
-      <p class="wplace">Body <span class="wtag">In Sensing World</span></p>
-      <p class="why">Rings on two fingers, a board on the wrist: no camera needed.</p>
-      <div class="wrel cue"><b>Similar use, other setups</b>
-        <div class="wkg" style="height:407px"><div class="wzone l"><i class="pill df">Device-free</i><span>nothing worn</span></div><div class="wzone r"><i class="pill db">Device-based</i><span>something worn</span></div>
-          <svg class="wedges" viewBox="0 0 600 407" width="600" height="407" aria-hidden="true"><defs><marker id="wa0" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs><path class="e u" data-a="chen2021magx" style="--c:var(--mod-Magnetic, var(--prior))" d="M424 84 C390 84 398 225 364 225"/><path class="e u" data-a="takahashi2024picoring" style="--c:var(--mod-Magnetic, var(--prior))" d="M424 154 C390 154 398 225 364 225"/><path class="e u" data-a="balaji2022retrosphere" style="--c:var(--mod-Optical, var(--prior))" d="M424 225 C390 225 398 225 364 225"/><path class="e u" data-a="mcintosh2019magnetips" style="--c:var(--mod-Magnetic, var(--prior))" d="M424 300 C390 300 398 225 364 225"/><path class="e u" data-a="parizi2019auraring" style="--c:var(--mod-Magnetic, var(--prior))" d="M424 370 C390 370 398 225 364 225"/><path class="e c" data-a="takahashi2024picoring parizi2019auraring" marker-end="url(#wa0)" d="M416 154 C363 154 363 370 413 370"/><path class="e c" data-a="balaji2022retrosphere parizi2019auraring" marker-end="url(#wa0)" d="M416 225 C375 225 375 370 413 370"/><path class="e c" data-a="parizi2019auraring mcintosh2019magnetips" marker-end="url(#wa0)" d="M416 370 C387 370 387 300 413 300"/></svg>
-          <div class="whub" style="top:225px"><small>Similar use</small><span>Finger tracking with magnet rings</span></div>
-          <a class="wn r me" data-k="chen2021magx" data-cap="MagX: Localization and tracking (MobiCom 2021)" href="#" target="_blank" rel="noopener" style="top:84px;--c:var(--mod-Magnetic, var(--prior));--d:0"><i></i><b>MagX</b><span>magnet rings, wrist board</span></a><a class="wn r" data-k="takahashi2024picoring" data-cap="picoRing: Gesture and input (UIST 2024)" href="#" target="_blank" rel="noopener" style="top:154px;--c:var(--mod-Magnetic, var(--prior));--d:1"><i></i><b>picoRing<sup title="also in this room in Sensing World">&#8962;</sup></b><span>ring coil, wrist coil</span></a><a class="wn r" data-k="balaji2022retrosphere" data-cap="RetroSphere: Localization and tracking (IMWUT 2022)" href="#" target="_blank" rel="noopener" style="top:225px;--c:var(--mod-Optical, var(--prior));--d:2"><i></i><b>RetroSphere<sup title="also in this room in Sensing World">&#8962;</sup></b><span>reflectors, IR cameras</span></a><a class="wn r" data-k="mcintosh2019magnetips" data-cap="Magnetips: Localization and tracking (CHI 2019)" href="#" target="_blank" rel="noopener" style="top:300px;--c:var(--mod-Magnetic, var(--prior));--d:3"><i></i><b>Magnetips<sup title="also in this room in Sensing World">&#8962;</sup></b><span>fingertip magnet, magnetometers</span></a><a class="wn r" data-k="parizi2019auraring" data-cap="AuraRing: Localization and tracking (IMWUT 2019)" href="#" target="_blank" rel="noopener" style="top:370px;--c:var(--mod-Magnetic, var(--prior));--d:4"><i></i><b>AuraRing<sup title="also in this room in Sensing World">&#8962;</sup></b><span>powered ring coil</span></a><p class="wnone l" style="top:225px">none: this use needs a device there</p>
-        </div>
-        <div class="wfoot"><p class="wleg"><span class="lu"></span>similar use<span class="lc"></span>cites<span class="lsep"></span><span class="lm" style="--c:var(--mod-Optical)"></span>Optical<span class="lm" style="--c:var(--mod-Magnetic)"></span>Magnetic<span class="lsep"></span>&#8962; also in this room</p><p class="wcap" aria-live="polite"></p></div>
-      </div>
-      <a class="wkb" href="https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim_Universe/pages/world/index.html#body-chen2021magx" target="_blank" rel="noopener"><i>&#8962;</i><span>Explore the full Sensing World</span><em>&#8599;</em></a>
-    </div>
-  </div>
-  <div class="w3d"><img class="wstill" alt="" decoding="async"><div class="wlabels"></div><div class="wstat"><i></i><span></span></div><div class="wcue3">drag to turn the space</div></div>
-  <script type="application/json" id="w3d-data">{"scenes":[{"tab":"Body","place":"Body","cam":[[-0.4,0.88,0.4],[-0.215,0.8,0.1]],"still_t":1.5,"labels":[{"node":"bandR","text":"Board on the wrist: 8 magnetometers","d":[-180,-90]},{"node":"indexMagnet","text":"Magnet ring, index finger","d":[150,40]},{"node":"thumbMagnet","text":"Magnet ring, thumb","d":[150,-60]}],"signal":{"kind":"field","from":"indexMagnet","to":"bandR"},"status":{"idle":"Tracking two fingers"},"still":"data:image/webp;base64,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","glb":"world/magx-body.glb.js"}]}</script>
-</section>
-
-<!-- 27 · Sensing Universe: More Views -->
-<section class="slide" id="exp-kg2" data-name="Sensing Universe: More Views" data-kind="kb" data-level="3" data-part="3 · Explore" data-home="explore" data-prev="exp-world" data-tour="kb2" data-marks="public:skip authors:close researchers:close downstream:skip">
+<section class="slide" id="exp-kg" data-name="Sensing Universe" data-kind="kb" data-level="3" data-part="3 · Explore" data-home="explore" data-tour="kb" data-marks="authors:close researchers:close downstream:close">
   <div class="panel shown" data-panel="kg" style="left:0;top:0;width:1920px;height:1080px"><canvas></canvas></div>
     <div class="uvtext">
-      <div class="litrow"><a class="litjump back" href="#exp-world"><em>&#8249;</em><i>&#8962;</i>Sensing World</a></div>
-      <h2>More Views</h2>
-      <div class="uvviews" role="group" aria-label="View"><button type="button" data-lens="cites" aria-pressed="true" class="seen">Citations</button><button type="button" data-lens="technique" aria-pressed="false">Similar technique</button><button type="button" data-lens="gaps" aria-pressed="false">Gaps</button></div>
-      <p class="uvwhy" data-lens-only="cites"><b>Before and after MagX.</b> Lines join it to the papers it cites and to the papers that cite it.</p>
+      <div class="litrow"><div class="eyebrow">Explore Literature</div></div>
+      <h2>Sensing Universe</h2>
+      <div class="uvviews" role="group" aria-label="View"><button type="button" data-lens="problem" aria-pressed="true" class="seen">Similar application</button><button type="button" data-lens="cites" aria-pressed="false">Citations</button><button type="button" data-lens="technique" aria-pressed="false">Similar technique</button><button type="button" data-lens="gaps" aria-pressed="false">Gaps</button></div>
+      <p class="uvwhy" data-lens-only="problem"><b>Similar application, other solutions.</b> The papers that also track a hand or a finger shine brighter, each in its own cluster's colour.</p>
+      <p class="uvwhy" data-lens-only="cites" hidden><b>Before and after MagX.</b> Lines join it to the papers it cites and to the papers that cite it.</p>
       <p class="uvwhy" data-lens-only="technique" hidden><b>Similar technique, other applications.</b> These papers also read a magnetic field with magnetometers, for other uses.</p>
       <p class="uvwhy" data-lens-only="gaps" hidden><b>Gaps next to MagX.</b> Each orbit changes one thing about it; an orange ring is a gap.</p>
       <div class="uvcard">
@@ -2157,7 +2108,7 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
     <p class="uvai">This is generated by the Sense2Sim Skill and AI agent models. AI agents may make mistakes.</p>
 </section>
 
-<!-- 28 · Exploration 1 · Real-to-Simulation Gap -->
+<!-- 26 · Exploration 1 · Real-to-Simulation Gap -->
 <section class="slide dense" id="sim-real" data-name="Exploration 1 · Real-to-Simulation Gap" data-level="3" data-part="3 · Explore" data-home="explore" data-marks="public:skip authors:close researchers:close educators:skip" data-steps="1" data-camera="hand">
   <div class="text">
     <div class="eyebrow set check">Check the Paper &middot; 1 of 3</div>
@@ -2193,7 +2144,7 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
   <div class="capsule"></div>
 </section>
 
-<!-- 29 · Exploration 2 · Ablation study -->
+<!-- 27 · Exploration 2 · Ablation study -->
 <section class="slide column sim" id="exp-ablation" data-name="Exploration 2 · Ablation study" data-level="3" data-part="3 · Explore" data-home="explore" data-marks="public:skip authors:close researchers:close downstream:skip" data-camera="hand">
   <div class="text">
     <div class="eyebrow set check">Check the Paper &middot; 2 of 3</div>
@@ -2232,7 +2183,7 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
   <div class="capsule"></div>
 </section>
 
-<!-- 30 · Exploration 3 · Comparison with related work -->
+<!-- 28 · Exploration 3 · Comparison with related work -->
 <section class="slide column sim" id="exp-related" data-name="Exploration 3 · Comparison with related work" data-level="3" data-part="3 · Explore" data-home="explore" data-marks="public:skip authors:close researchers:close downstream:close" data-camera="hand">
   <div class="text">
     <div class="eyebrow set check">Check the Paper &middot; 3 of 3</div>
@@ -2261,7 +2212,7 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
   <div class="capsule"></div>
 </section>
 
-<!-- 31 · Exploration 4 · Generalization study -->
+<!-- 29 · Exploration 4 · Generalization study -->
 <section class="slide column sim" id="exp-general" data-name="Exploration 4 · Generalization study" data-level="3" data-part="3 · Explore" data-home="explore" data-marks="public:skip authors:close researchers:close downstream:close" data-camera="hand">
   <div class="text">
     <div class="eyebrow set beyond">Go Beyond the Paper &middot; 1 of 3</div>
@@ -2297,7 +2248,7 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
   <div class="capsule"></div>
 </section>
 
-<!-- 32 · Exploration 5 · Physical conditions -->
+<!-- 30 · Exploration 5 · Physical conditions -->
 <section class="slide column sim" id="exp-physics" data-name="Exploration 5 · Physical conditions" data-level="3" data-part="3 · Explore" data-home="explore" data-marks="public:skip researchers:close downstream:close" data-steps="2" data-camera="hand">
   <div class="text">
     <div class="eyebrow set beyond">Go Beyond the Paper &middot; 2 of 3</div>
@@ -2355,7 +2306,7 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
   <div class="capsule"></div>
 </section>
 
-<!-- 33 · Exploration 6 · Optimal array setup design -->
+<!-- 31 · Exploration 6 · Optimal array setup design -->
 <section class="slide sim" id="exp-array" data-name="Exploration 6 · Optimal array setup design" data-level="3" data-part="3 · Explore" data-home="explore" data-marks="public:skip researchers:close educators:skip downstream:close" data-camera="hand">
   <div class="text">
     <div class="eyebrow set beyond">Go Beyond the Paper &middot; 3 of 3</div>
@@ -2384,7 +2335,7 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
   <div class="capsule"></div>
 </section>
 
-<!-- 34 · All pages -->
+<!-- 32 · All pages -->
 <section class="slide" id="all" data-name="All pages" data-kind="all" data-level="3" data-part="3 · Explore">
   <div class="text" style="width:1680px">
     <div class="eyebrow">All pages</div>
@@ -2416,8 +2367,6 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
     <div class="part"><div class="pn">3</div><h3>Explore</h3><p><a href="#explore">Open</a></p>
       <ol class="stops toc one">
         <li><a href="#exp-kg"><b></b><span>Sensing Universe<small></small></span></a></li>
-        <li><a href="#exp-world"><b></b><span>Sensing World<small></small></span></a></li>
-        <li><a href="#exp-kg2"><b></b><span>Sensing Universe: More Views<small></small></span></a></li>
         <li><a href="#sim-real"><b></b><span>Real-to-Simulation Gap<small></small></span></a></li>
         <li><a href="#exp-ablation"><b></b><span>Ablation study<small></small></span></a></li>
         <li><a href="#exp-related"><b></b><span>Comparison with related work<small></small></span></a></li>
@@ -2430,7 +2379,7 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
   <div class="credit"><a href="#start">What you will learn</a> · <a href="#title">The title page</a> · <a href="#sense2sim">How Sense2Sim Works</a></div>
 </section>
 
-<!-- 35 · What This Model Leaves Open -->
+<!-- 33 · What This Model Leaves Open -->
 <section class="slide" id="open" data-name="What This Model Leaves Open" data-kind="open" data-level="3" data-part="3 · Explore">
   <div class="text" style="width:1680px">
     <div class="eyebrow">Limits of this model</div>
@@ -2463,7 +2412,7 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
   </div>
 </section>
 
-<!-- 36 · How Sense2Sim Works -->
+<!-- 34 · How Sense2Sim Works -->
 <section class="slide" id="sense2sim" data-name="How Sense2Sim Works" data-kind="about" data-level="3" data-part="3 · Explore" data-prev="explore" data-steps="5">
   <div class="text" style="width:1680px">
     <h2>How Sense2Sim Works</h2>
@@ -2486,9 +2435,9 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
     <div class="abframe reveal" data-step="1"><span class="abname"><b>Sense2Sim</b>the whole system: it turns the paper into an interactive simulator</span></div>
     <div class="abc reveal go" data-about="universe" data-step="2" style="left:545px;top:470px;width:310px;height:356px"><div class="abpv" data-live="exp-kg"></div><span class="abhead"><span class="abn">1</span><a class="abgo" href="https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim_Universe/pages/universe/index.html" target="_blank" rel="noopener" aria-label="Open Sensing Universe">Open &#8599;</a></span><h3>Sensing Universe</h3><p>a knowledge base/graph of related ubiquitous sensing research</p></div>
     <div class="abc reveal go" data-about="assets" data-step="3" style="left:940px;top:280px;width:330px;height:330px"><div class="abpv"><img src="about/assets.jpg" alt="" decoding="async"></div><span class="abhead"><span class="abn">2</span><a class="abgo" href="https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim_Assets/" target="_blank" rel="noopener" aria-label="Open Sensing 3D Assets">Open &#8599;</a></span><h3>Sensing 3D Assets</h3><p>reusable 3D models of devices, sensors, subjects, and objects</p></div>
-    <div class="abc reveal go" data-about="world" data-step="4" style="left:940px;top:686px;width:330px;height:330px"><div class="abpv" data-live="exp-world"></div><span class="abhead"><span class="abn">3</span><a class="abgo" href="https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim_Universe/pages/world/index.html#home" target="_blank" rel="noopener" aria-label="Open Sensing World">Open &#8599;</a></span><h3>Sensing World</h3><p>3D scenes of the places where sensing is used</p></div>
+    <div class="abc reveal go" data-about="world" data-step="4" style="left:940px;top:776px;width:330px"><span class="abhead"><span class="abn">3</span><a class="abgo" href="https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim_Universe/pages/world/index.html#home" target="_blank" rel="noopener" aria-label="Open Sensing World">Open &#8599;</a></span><h3>Sensing World</h3><p>3D scenes of the places where sensing is used</p></div>
     <div class="abc reveal sim go" data-about="sim" data-step="5" style="left:1355px;top:498px;width:430px;height:300px"><span class="abhead"><span class="abn">4</span><a class="abgo" href="#title" aria-label="Open Physical Interactive Simulator of Specific Research">Open &rsaquo;</a></span><h3>Physical Interactive Simulator of Specific Research</h3><p>this deck: the paper as a model to try</p></div>
-    <svg class="ablines" viewBox="0 0 1920 1080" width="1920" height="1080" aria-hidden="true"><g data-step="1"><path d="M472 275 L 514 275" pathLength="1"/><polygon points="520,275 506,267 506,283"/></g><g data-step="3"><path d="M857 568 C 897 568, 897 445, 934 445" pathLength="1"/><polygon points="940,445 926,437 926,453"/></g><g data-step="4"><path d="M857 728 C 897 728, 897 851, 934 851" pathLength="1"/><polygon points="940,851 926,843 926,859"/></g><g data-step="5"><path d="M857 648 L 1091 648 M 1119 648 L 1349 648" pathLength="1"/><polygon points="1355,648 1341,640 1341,656"/></g><g data-step="4"><path d="M1105 612 L 1105 680" pathLength="1"/><polygon points="1105,686 1097,672 1113,672"/></g><g data-step="5"><path d="M1272 445 C 1312 445, 1312 578, 1349 578" pathLength="1"/><polygon points="1355,578 1341,570 1341,586"/></g><g data-step="5"><path d="M1272 851 C 1312 851, 1312 718, 1349 718" pathLength="1"/><polygon points="1355,718 1341,710 1341,726"/></g></svg>
+    <svg class="ablines" viewBox="0 0 1920 1080" width="1920" height="1080" aria-hidden="true"><g data-step="1"><path d="M472 275 L 514 275" pathLength="1"/><polygon points="520,275 506,267 506,283"/></g><g data-step="3"><path d="M857 568 C 897 568, 897 445, 934 445" pathLength="1"/><polygon points="940,445 926,437 926,453"/></g><g data-step="4"><path d="M857 728 C 897 728, 897 851, 934 851" pathLength="1"/><polygon points="940,851 926,843 926,859"/></g><g data-step="5"><path d="M857 648 L 1091 648 M 1119 648 L 1349 648" pathLength="1"/><polygon points="1355,648 1341,640 1341,656"/></g><g data-step="4"><path d="M1105 612 L 1105 770" pathLength="1"/><polygon points="1105,776 1097,762 1113,762"/></g><g data-step="5"><path d="M1272 445 C 1312 445, 1312 578, 1349 578" pathLength="1"/><polygon points="1355,578 1341,570 1341,586"/></g><g data-step="5"><path d="M1272 851 C 1312 851, 1312 718, 1349 718" pathLength="1"/><polygon points="1355,718 1341,710 1341,726"/></g></svg>
   </div>
 </section>
 
@@ -13825,7 +13774,7 @@ const FB_H2C = "https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2can
 const PAGE_THUMBS = {"about":"thumbs/about.jpg","all":"thumbs/all.jpg","c1":"thumbs/c1.jpg","c2":"thumbs/c2.jpg","c3":"thumbs/c3.jpg","c4":"thumbs/c4.jpg","demo":"thumbs/demo.jpg","exp-ablation":"thumbs/exp-ablation.jpg","exp-array":"thumbs/exp-array.jpg","exp-general":"thumbs/exp-general.jpg","exp-kg":"thumbs/exp-kg.jpg","exp-kg2":"thumbs/exp-kg2.jpg","exp-physics":"thumbs/exp-physics.jpg","exp-related":"thumbs/exp-related.jpg","exp-world":"thumbs/exp-world.jpg","explore":"thumbs/explore.jpg","gap":"thumbs/gap.jpg","how":"thumbs/how.jpg","idea":"thumbs/idea.jpg","inuse":"thumbs/inuse.jpg","level-1":"thumbs/level-1.jpg","motivation":"thumbs/motivation.jpg","open":"thumbs/open.jpg","s1":"thumbs/s1.jpg","s2":"thumbs/s2.jpg","s3":"thumbs/s3.jpg","s4":"thumbs/s4.jpg","see":"thumbs/see.jpg","sense2sim":"thumbs/sense2sim.jpg","sim-real":"thumbs/sim-real.jpg","start-2":"thumbs/start-2.jpg","start":"thumbs/start.jpg","terms":"thumbs/terms.jpg","title":"thumbs/title.jpg","use":"thumbs/use.jpg","who":"thumbs/who.jpg"};
 // what each answer says it came from: the simulation (its repository's name, Sense2Sim-<paper>), the kit's version and
 // the kind of reader (as picked on the first page, or the default kind marked "not picked"); tools/site.mjs fills S2S_SITE
-const S2S_SITE = {"name":"Sense2Sim-MagX","kit":"6.0.0-alpha.90","title":"MagX: Wearable, Untethered Hands Tracking with Passive Magnets","url":"https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim-MagX/","build":"20261201T084306","opening":true};
+const S2S_SITE = {"name":"Sense2Sim-MagX","kit":"6.0.0-alpha.91","title":"MagX: Wearable, Untethered Hands Tracking with Passive Magnets","url":"https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim-MagX/","build":"20261201T121429","opening":true};
 const s2sSite = () => S2S_SITE.name || (location.pathname.match(/\/(Sense2Sim-[^/]+)\//) || [])[1] || document.title;
 // (with the page's build: a note names the very version it was written on, so a step moved since can be found; the owner, 2026-11-28)
 const s2sKit = () => [S2S_SITE.kit, S2S_SITE.build].filter(Boolean).join(" · ");
