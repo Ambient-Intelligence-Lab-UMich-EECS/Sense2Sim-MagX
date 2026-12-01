@@ -1,6 +1,6 @@
 {
   "from": {
-    "file": "/tmp/sw-site-SmP6JS/page/index.html",
+    "file": "/tmp/sw-site-PogTKC/page/index.html",
     "bytes": 47546615,
     "sha256": "a6699fe355d5f57cd6a7b6788efb2b08bc984a60c14e8af890bae55af7ce8ed9"
   },
@@ -263,13 +263,6 @@
       "kb": true,
       "bytes": 901840,
       "sha256": "ccf604e7988b265fe9b22953a8f6c746b9ed452e6c3075d58b7599584bbbb4a0"
-    },
-    {
-      "path": "world/magx-body.glb.js",
-      "type": "text/javascript",
-      "kind": "world",
-      "bytes": 352239,
-      "sha256": "2377283576edccebf2b255f578c2e64d9c8ba328ad8e36500fa685a8b942d662"
     },
     {
       "path": "about/assets.jpg",
