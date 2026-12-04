@@ -1665,7 +1665,7 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
 </section>
 
 <!-- 7 · Motivation -->
-<section class="slide column" id="motivation" data-name="Motivation" data-level="1" data-part="1 · What it is" data-marks="public:close educators:close downstream:close" data-steps="3">
+<section class="slide column" id="motivation" data-name="Motivation" data-level="1" data-part="1 · What it is" data-marks="public:close educators:close downstream:close" data-steps="4">
   <div class="text">
     <div class="eyebrow">Motivation</div>
     <h2>Cameras, motion sensors and gloves each limit hand tracking</h2>
@@ -1675,7 +1675,8 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
       <li data-step="3"><span class="n">3</span><span><span class="pq" data-src="abstract">often limited by the impracticality of bulky tethered systems (e.g., instrumented gloves)</span></span></li>
     </ol>
   </div>
-  <div class="capsule" data-phases='["Click: three earlier ways to track a hand","A camera: the hand behind the back is lost","A wrist motion sensor: its position drifts away","A glove: bulky, and wired to a computer"]'></div>
+  <div class="capsule" data-phases='["Click: three earlier ways to track a hand","A camera: the hand behind the back is lost","A wrist motion sensor: its position drifts away","A glove: bulky, and wired to a computer","MagX: worn, untethered, no line of sight needed"]'></div>
+  <div class="panel helped" data-panel="compare" data-show="4" style="left:780px;top:140px;width:1020px;height:520px"><div class="pt">the earlier ways against <span class="lc">MagX</span><button type="button" class="tip" aria-label="How to read this window">i</button></div><canvas></canvas><div class="wtip tip-below" role="tooltip"><p><b>It shows</b> The three earlier ways to track a hand, each with what goes wrong, and MagX below them.</p><p><b>How to read it</b> A cross in orange: an earlier way and its drawback. A tick: MagX and what it brings.</p></div></div>
 </section>
 
 <!-- 8 · State of the art -->
@@ -5374,7 +5375,8 @@ function mxPoseWrist(S, W, dt) {
 }
 
 // ---------------------------------------------------------------- the magnet (the subject) and the thumb's
-// The paper's N40 neodymium sphere (§3.1, §5.2.1): nickel-bright, its north half marked in the palette's red, its
+// The paper's N40 neodymium sphere (§3.1, §5.2.1): its north half in the palette's red, its south half a matte grey,
+// as a magnet's two poles are drawn (a reader, 2026-12-04, saw the nickel-bright ball as "that metal ball"), its
 // pole's arrow beside it (S.pole). On the hand ("point") it is S.magnets[0]; on the wrist it is where the ring took
 // it (MAGX.reach); on sim-real it sits in the pen's cap (S.rig). State: magnet (shown), pole (0–1, its arrow),
 // magnets, magnetSize (mm). The thumb's (use only, "Two magnets"): thumbMagnet (shown).
@@ -5383,7 +5385,7 @@ function mxMagnetBlock(name, which) {
     state: () => (which === 0 ? { magnet: 1, pole: 1, magnets: null, magnetSize: 0 } : { thumbMagnet: 0 }),
     build(W) {
       const g = new THREE.Group(); W.scene.add(g); g.userData.block = name; g.userData.blockName = name; markPart(g, "magnet");
-      const nMat = partMat(STUDIO.PALETTE.hue.red, { metalness: 0.35, roughness: 0.3 }), sMat = partMat(STUDIO.PALETTE.metal.light, { metalness: 0.9, roughness: 0.18 });
+      const nMat = partMat(STUDIO.PALETTE.hue.red, { metalness: 0.1, roughness: 0.45 }), sMat = partMat(STUDIO.PALETTE.neutral[3], { metalness: 0.1, roughness: 0.5 });
       const n = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 20, 0, TAU, 0, Math.PI / 2), nMat), s = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 20, 0, TAU, Math.PI / 2, Math.PI / 2), sMat);
       g.add(n, s);
       const arrMat = new THREE.MeshStandardMaterial({ color: C3D.interf, emissive: C3D.interf, emissiveIntensity: 0.35, transparent: true });
@@ -5413,16 +5415,23 @@ function mxMagnetBlock(name, which) {
 // arrow at each sensor for the field it reads: the magnets' dipole fields (Eq. 1) plus the background G when asked
 // (S.fieldG), or the page's own readings (S.readings, µT, the chain's frame). State: fieldLines (0–1), readArrows
 // (0–1), readings, Gvec (µT, the chain's frame), fieldG (0–1: G in the arrows), bgArrow (0–1: G's own arrow).
+// fieldNear (0–1: only the nearest loops, L = 3.5 cm, round the magnet) and fieldReach (0–1: for the first magnet, the
+// line of its dipole field through each sensor, drawn from the magnet out to just past the sensor: in its meridian
+// plane, r = L sin²θ with L = r_s / sin²θ_s, so the arrow there lies along it; a reader, 2026-12-04: "how do these
+// two parts connect together?").
 function mxFieldBlock() {
   const LS = [3.5, 6, 9.5], PLANES = 6;
   const lineOf = (L, phi) => { const pts = []; for (let i = 0; i <= 48; i++) { const th = 0.08 + ((Math.PI - 0.16) * i) / 48, r = L * Math.sin(th) ** 2; pts.push(r * Math.sin(th) * Math.cos(phi), r * Math.cos(th), r * Math.sin(th) * Math.sin(phi)); } return pts; };
   return {
-    state: () => ({ fieldLines: 0, readArrows: 0, readings: null, Gvec: null, fieldG: 0, bgArrow: 0, estMark: 0, estAt: null }),
+    state: () => ({ fieldLines: 0, fieldNear: 0, fieldReach: 0, readArrows: 0, readings: null, Gvec: null, fieldG: 0, bgArrow: 0, estMark: 0, estAt: null }),
     build(W) {
       const mat = new LineMaterial({ color: C3D.measured, linewidth: 2, transparent: true, depthWrite: false, worldUnits: false });
       const groups = [0, 1].map(() => { const g = new THREE.Group(); W.scene.add(g); g.userData.block = "fieldLines"; g.userData.blockName = "fieldLines";
-        for (let j = 0; j < PLANES; j++) for (const L of LS) { const geo = new LineGeometry(); geo.setPositions(lineOf(L, (TAU * j) / PLANES)); const ln = new Line2(geo, mat); ln.frustumCulled = false; ln.renderOrder = 3; g.add(ln); }
+        for (let j = 0; j < PLANES; j++) for (const L of LS) { const geo = new LineGeometry(); geo.setPositions(lineOf(L, (TAU * j) / PLANES)); const ln = new Line2(geo, mat); ln.frustumCulled = false; ln.renderOrder = 3; ln.userData.L = L; g.add(ln); }
         return g; });
+      // the lines through the sensors (fieldReach), each its own geometry, set again when the magnet or a sensor moves
+      const reach = new THREE.Group(); W.scene.add(reach); reach.userData.block = "fieldLines"; reach.userData.blockName = "fieldReach";
+      const reachLines = [...Array(10)].map(() => { const geo = new LineGeometry(); geo.setPositions([0, 0, 0, 0, 0, 0]); const ln = new Line2(geo, mat); ln.frustumCulled = false; ln.renderOrder = 3; ln.visible = false; reach.add(ln); return { ln, key: "" }; });
       const aMat = new THREE.MeshStandardMaterial({ color: C3D.accent, emissive: C3D.accent, emissiveIntensity: 0.45, transparent: true, depthTest: false });
       const arrows = [...Array(10)].map(() => { const g = new THREE.Group(); g.renderOrder = 5; W.scene.add(g); g.userData.block = "readArrows";
         const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 1, 8), aMat), head = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.5, 12), aMat); g.add(shaft, head); return { g, shaft, head }; });
@@ -5431,19 +5440,41 @@ function mxFieldBlock() {
       const gs = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 1, 10), gMat), gh = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.1, 16), gMat); gArrow.add(gs, gh);
       // MagX's estimate (use): a ring in the interference colour round where the fit puts the magnet, over everything
       const est = W.sprite(W.ring, C3D.interf, 3.2); est.renderOrder = 6; est.userData.block = "estimate";
-      return { mxLines: groups, mxLineMat: mat, mxArrows: arrows, mxArrowMat: aMat, mxG: { g: gArrow, s: gs, h: gh, mat: gMat }, mxEst: est };
+      return { mxLines: groups, mxReach: { g: reach, lines: reachLines }, mxLineMat: mat, mxArrows: arrows, mxArrowMat: aMat, mxG: { g: gArrow, s: gs, h: gh, mat: gMat }, mxEst: est };
     },
     apply(S, W, dt) {
       const a = approach("fieldLines", S.fieldLines ?? 0, dt), ar = approach("readArrows", S.readArrows ?? 0, dt), ga = approach("bgArrow", S.bgArrow ?? 0, dt), ea = approach("estMark", S.estAt ? S.estMark ?? 0 : 0, dt);
       W.mxEst.visible = ea > 0.01; W.mxEst.material.opacity = ea; if (S.estAt) W.mxEst.position.set(...S.estAt);
       const F = mxFrameOf(S), mags = (S.magnets || []).slice(0, 2);
       W.mxLineMat.opacity = 0.5 * a; W.mxLineMat.resolution.set(glCanvas.width, glCanvas.height);
+      const near = (S.fieldNear ?? 0) > 0.5; let at0 = null, u0 = null;
       W.mxLines.forEach((g, j) => {
         const m = mags[j]; let at = null, u = null;
         if (mxWrist(S) && MAGX.reach) { at = j ? MAGX.reach.thumb : MAGX.reach.at; u = m && m.u ? mxDirToScene(m.u, F) : j ? MAGX.reach.thumbAim : MAGX.reach.aim; if (j && !(S.thumbMagnet > 0.5)) at = null; }
         else if (m) { at = mxToScene(m.p, F); u = mxDirToScene(m.u || [0, 0, 1], F); }
         g.visible = a > 0.01 && !!at; if (!g.visible) return;
         g.position.set(...at); g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), mxV3(u).normalize());
+        for (const ln of g.children) ln.visible = !near || ln.userData.L <= LS[0];
+        if (j === 0) { at0 = at; u0 = mxv.unit(u); }
+      });
+      // the lines through the sensors (fieldReach)
+      const rch = W.mxReach, ra = a * (S.fieldReach ?? 0), sensNow = MAGX.sensors || mxProposed();
+      rch.g.visible = ra > 0.01 && !!at0;
+      if (rch.g.visible) rch.lines.forEach((R, i) => {
+        const sp = sensNow[i]; if (!sp) { R.ln.visible = false; return; }
+        const q = mxToScene(sp.map((v) => v / 100), F), d = mxv.sub(q, at0), r = mxv.len(d); if (r < 1e-3) { R.ln.visible = false; return; }
+        const c = clamp(mxv.dot(d, u0) / r, -1, 1), th = Math.acos(c), s2 = Math.sin(th) ** 2, L = r / Math.max(s2, 1e-6);
+        let e = mxv.sub(d, mxv.mul(u0, mxv.dot(d, u0))); const el = mxv.len(e);
+        if (L > 4 * r || el < 1e-6) { R.ln.visible = false; return; } // (a sensor nearly on the pole's axis: its line runs far out first; not drawn)
+        e = mxv.mul(e, 1 / el);
+        const key = [...at0, ...u0, ...q].map((v) => v.toFixed(2)).join(",");
+        if (key !== R.key) {
+          R.key = key;
+          const a0 = th <= Math.PI / 2 ? 0.1 : Math.PI - 0.1, a1 = th <= Math.PI / 2 ? Math.min(th + 0.12, Math.PI - 0.1) : Math.max(th - 0.12, 0.1), pts = [];
+          for (let k = 0; k <= 40; k++) { const t = a0 + ((a1 - a0) * k) / 40, rho = L * Math.sin(t) ** 2; pts.push(...mxv.add(at0, mxv.add(mxv.mul(u0, rho * Math.cos(t)), mxv.mul(e, rho * Math.sin(t))))); }
+          R.ln.geometry.setPositions(pts);
+        }
+        R.ln.visible = true;
       });
       // the readings: the page's, else the dipoles' (Eq. 1) at each sensor, plus G when asked (µT, the chain's frame)
       const sens = MAGX.sensors || mxProposed(), G = S.Gvec || [0, 0, 0];
@@ -5665,6 +5696,9 @@ const pgEase = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : 0.5 - 0.5 * Math.cos(Math.PI * 
 //   (dashed beads) start together and part, the estimate drifting more and more (§1, "the drifting problem")
 // 3 a glove: the person gives way to a gloved hand on the table, its fingers bending slowly, wired by a cable to a
 //   laptop (abstract: "bulky tethered systems (e.g., instrumented gloves)")
+// 4 the three set against MagX in a window (drawMotCompare), each way a cross in C.interf, MagX a tick in the accent;
+//   the scene gives way. In the scene each way's name is in C.interf and its drawback a pill in C.interf with the
+//   cross (.lab.mxneg); the glove's cable, its drawback, drawn in C.interf (a reader, 2026-12-04)
 const MOT = {
   person: [0, 0, 0], // the person's feet (figure.js: standing on its feet at `at`, front +x)
   cam: [150, 0, 0], camH: 118, // the camera's stand and its lens's height (cm, ours)
@@ -5780,7 +5814,7 @@ block({
     const lid = new THREE.Group(); lid.position.set(10.5, 1.6, 0); lid.rotation.z = 0.25; lap.add(lid);
     mesh(new RoundedBoxGeometry(0.8, 20, 30, 3, 0.3), lapMats[0], lid, 0, 10, 0); mesh(partBox(0.2, 17.5, 27), lapMats[1], lid, -0.5, 10.4, 0);
     mesh(partCyl(0.35, 0.3, 12), lapMats[1], lid, -0.5, 19.4, 0).rotation.z = Math.PI / 2; // its webcam, over the screen
-    const cable = group("motCable"), cableMat = M.dark();
+    const cable = group("motCable"), cableMat = partMat(C.interf, { roughness: 0.55 }); // (in the colour of what goes wrong: the tether is the glove's drawback)
     glove.updateMatrixWorld(true);
     { const box = new THREE.Box3().setFromObject(glove); if (Number.isFinite(box.min.y)) { glove.position.y -= box.min.y; glove.updateMatrixWorld(true); } } // resting on the desk's top (y 0)
     // the cable: out of the cuff's end, down onto the desk, along it to a port on the laptop's side toward the glove
@@ -5797,7 +5831,7 @@ block({
     const T = W.mot, fade = (key, g, list) => { const a = approach(key, S[key] ?? 0, dt, 4); g.visible = a > 0.01; for (const m of list) m.opacity = a; return a; };
     fade("motCam", T.cam, T.mats.cam);
     fade("motLaptop", T.lap, T.mats.laptop); T.lap.position.set(...(S.motLaptopAt || MOT.laptop));
-    fade("motCable", T.cable, T.mats.cable);
+    fade("motCable", T.cable, T.mats.cable); T.mats.cable[0].color.set(C.interf); // (the theme's token now)
     const ag = fade("motGlove", T.glove, T.mats.glove); if (T.gloveLib && T.gloveLib.lib.setOpacity) T.gloveLib.lib.setOpacity(ag);
     if (T.gloveLive && ag > 0.01) { const f = S.motFlex || 0; T.gloveLive({ index: [f, 1.1 * f, 0.8 * f], middle: [f, 1.1 * f, 0.8 * f], ring: [f, 1.1 * f, 0.8 * f], pinky: [f, 1.1 * f, 0.8 * f], thumb: [0.3 * f, 0.3 * f, 0] }); }
     // a bend sensor along each finger's back: from its first joint to its last, 0.9 cm off the finger toward the hand's back
@@ -5875,7 +5909,7 @@ block({
   build(W) {
     const P = STUDIO.PALETTE, M = PARTS(), g = new THREE.Group(); g.userData.blockName = "pgWorn"; W.scene.add(g);
     const pcb = partMat({ light: P.neutral[4], dark: P.neutral[4] }, { roughness: 0.42, clearcoat: 0.6 }), chip = M.dark(), gold = M.gold(), mcuMat = M.dark(), bat = M.steel(), red = partMat(P.hue.red, { roughness: 0.5 }), band = M.grey(), ringMat = M.steel();
-    const nMat = partMat(P.hue.red, { metalness: 0.35, roughness: 0.3 }), sMat = partMat(P.metal.light, { metalness: 0.9, roughness: 0.18 });
+    const nMat = partMat(P.hue.red, { metalness: 0.1, roughness: 0.45 }), sMat = partMat(P.neutral[3], { metalness: 0.1, roughness: 0.5 }); // (the scene part's magnet's two poles, scene/own.js)
     const mats = [pcb, chip, gold, mcuMat, bat, red, band, ringMat, nMat, sMat]; for (const m of mats) m.transparent = true;
     const add = (geo, mat, parent, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); parent.add(m); return m; };
     // the board, in its own frame: x along the forearm toward the fingers, y out of the back of the wrist, z across
@@ -5947,28 +5981,28 @@ function drawSotaMap(g, { step, st }, w, h) {
   text(g, "no number", X0 - 14, strip + 7, { size: 19, col: C["ink-3"], align: "right" });
   SOTA_COLS.forEach(([s, a, b], i) => { const hot = SOTA.some((p) => p.col === i && p.step === step); text(g, s, px((a + b) / 2), strip + 84, { size: 21, col: hot ? C.ink : C["ink-3"], weight: hot ? 700 : 500, align: "center" }); });
   text(g, "what the hand must wear →", X1, strip + 118, { size: 19, col: C["ink-3"], align: "right" });
-  legend(g, X0, strip + 156, [["earlier trackers", C.prior, 8], ["MagX", C.accent, 8], ["range: no number given", C["ink-3"], 2, [5, 5]]]);
+  legend(g, X0, strip + 156, [["\u2717 earlier trackers", C.interf, 8], ["\u2713 MagX", C.accent, 8], ["range: no number given", C["ink-3"], 2, [5, 5]]]);
   for (const p of SOTA) {
     if (step < p.step) continue;
     const a = step > p.step ? 1 : smooth((st - (p.delay || 0)) / 0.6); if (a <= 0) continue;
-    const x = px(p.x), now = p.step === step, col = p.magx ? C.accent : C.prior;
+    const x = px(p.x), now = p.step === step, col = p.magx ? C.accent : C.interf; // (an earlier one in the colour of what goes wrong, a cross; MagX a tick: drawMotCompare's signs)
     g.save(); g.globalAlpha = a * (now || p.magx ? 1 : 0.6);
     let y, lines;
     if (p.r != null) {
       y = py(p.r * (step > p.step ? 1 : smooth((st - (p.delay || 0)) / 1.2)));
       g.save(); g.fillStyle = rgba(col, 0.22); g.fillRect(x - 13, y, 26, Y0 - y); g.restore();
       line(g, x - 13, y, x + 13, y, col, 4); circle(g, x, y, 9, col, 2.5, col);
-      lines = [[p.name, 22, p.magx ? C.accent : C.ink, 700, FONT], [p.sys, 19, C["ink-2"], 500, MONO], [`${p.pre || "within "}${p.r} cm (${p.src})`, 20, p.magx ? C.accent : C["ink-2"], 700, MONO]];
+      lines = [[`${p.magx ? "\u2713" : "\u2717"} ${p.name}`, 22, p.magx ? C.accent : C.ink, 700, FONT], [p.sys, 19, C["ink-2"], 500, MONO], [`${p.pre || "within "}${p.r} cm (${p.src})`, 20, p.magx ? C.accent : C["ink-2"], 700, MONO]];
     } else if (p.open) {
       // a range the paper calls long and gives no number for: a dashed bar open at its top, an arrow up
       const top = Y1 + 30, u = step > p.step ? 1 : smooth(st / 1.2), yt = Y0 - u * (Y0 - top);
       g.save(); g.strokeStyle = col; g.lineWidth = 2.5; g.setLineDash([7, 6]); g.strokeRect(x - 13, yt, 26, Y0 - yt); g.restore();
       arrow(g, x, yt + 30, x, yt - 16, col, 3, 14);
       y = top + 40;
-      lines = [[p.name, 22, C.ink, 700, FONT], [p.sys, 19, C["ink-2"], 500, MONO], [p.note, 19, C["ink-3"], 500, MONO]];
+      lines = [[`\u2717 ${p.name}`, 22, C.ink, 700, FONT], [p.sys, 19, C["ink-2"], 500, MONO], [p.note, 19, C["ink-3"], 500, MONO]];
     } else {
       y = strip; circle(g, x, y, 13, col, 2.5, C.bg, [5, 5]);
-      lines = [[p.name, 22, C.ink, 700, FONT], [p.sys, 19, C["ink-2"], 500, MONO], [p.note, 19, C["ink-3"], 500, MONO]];
+      lines = [[`\u2717 ${p.name}`, 22, C.ink, 700, FONT], [p.sys, 19, C["ink-2"], 500, MONO], [p.note, 19, C["ink-3"], 500, MONO]];
     }
     lines.forEach(([s, size, c, weight, font], i) => {
       const [tx, ty, align] = p.words === "above" ? [x, y - 76 + 26 * i, "center"] : p.words === "left" ? [x - 24, y - 20 + 26 * i, "right"] : [x + 26, y - 20 + 26 * i, "left"];
@@ -6147,7 +6181,8 @@ const pgView = (S, sy, d = 64) => { S.cam = { t: [-3, 9.5, 1], az: 0.35, el: 0.6
 // the real-world use (content.mjs, inuse), in the form the paper wears it (Fig. 12(b), 14; the `use` page's pose,
 // scene/own.js "wrist"): the board strapped on the back of the right wrist, the hand palm down, the ring's 15 mm
 // magnet on the index finger. 0 the whole; 1 the board, its two layers named; 2 the ring's magnet named, the finger
-// moving it slowly (1.5 cm about its rest); 3 the authors' video (wear); 4 where it helps: the person, the arm
+// moving it slowly (1.5 cm about its rest); on 0–2 the magnet's field lines and the eight sensors' arrows (what joins
+// the ring and the board), and on 0 both named; 3 the authors' video (wear); 4 where it helps: the person, the arm
 // down at the side, MagX worn (pgWorn); 5–6 the authors' AR demo (ar). From 3 on the windows are the picture: the scene gives way.
 function pgInuse(S, ctx) {
   const step = ctx.step;
@@ -6181,9 +6216,29 @@ function pgInuse(S, ctx) {
   if (!PG_WRIST_REST && typeof MAGX !== "undefined" && MAGX.reach && MAGX.wrist) PG_WRIST_REST = { at: MAGX.reach.at.slice(), aim: MAGX.reach.aim.slice() };
   const R = PG_WRIST_REST, e = step >= 2 ? smooth(ctx.st / 1.2) : 0, w = (TAU * ctx.t) / 9;
   S.handTarget = R ? { at: [R.at[0] + 1.5 * e * Math.sin(w), R.at[1] + 0.8 * e * Math.sin(1.3 * w), R.at[2] + 1.2 * e * Math.cos(w)], aim: R.aim } : null;
-  // (one label each step, set off what it names: the board's above it, the magnet's to its left)
-  if (step === 1) { pgShow(S, { arrayOn: 1 }); if (typeof magxLabels === "function") magxLabels(S, ["array"], { text: { array: "8 magnetometers, on the wrist" }, at: { array: { anchor: "right", dx: -30, dy: -60 } } }); }
-  if (step === 2 && typeof magxLabels === "function") magxLabels(S, ["magnet"], { text: { magnet: "a ring magnet: no battery" }, at: { magnet: { anchor: "right", dx: -50, dy: -50 } } });
+  // what joins the two (a reader, 2026-12-04: "what is that metal ball?"; "how do these two parts connect
+  // together?"): no wire, the magnet's field. From the first step, its field lines and, at each of the eight
+  // magnetometers, an arrow for the field it reads (Eq. 1; scene/own.js, mxFieldBlock), from where the ring holds it
+  const F = typeof mxFrameOf === "function" ? mxFrameOf(S) : null;
+  if (typeof MAGX !== "undefined" && MAGX.reach && F) S.magnets = [{ p: mxFromScene(MAGX.reach.at, F), u: mxDirFromScene(MAGX.reach.aim, F), m: pgV("m15", 1.9) }];
+  // (only the nearest loops round the magnet, and the line through each sensor, from the magnet to it: the field seen
+  // arriving at each sensor's arrow, the loops further out left off, clear of the labels)
+  pgShow(S, { fieldLines: 1, fieldNear: 1, fieldReach: 1, readArrows: 1 });
+  // the magnet named by a leader (S.paths.ruler) to a place clear of the field's lines: down and left of it, 6 × 3.5 cm
+  // across the view (the loops kept reach 3.5 cm), the words ending there (steps 0 and 2)
+  const magLead = (text) => {
+    const at = typeof MAGX !== "undefined" && MAGX.reach ? MAGX.reach.at : null, cam = R3 && R3.camera;
+    if (!at || !cam) return;
+    const m = cam.matrixWorld.elements, rt = [m[0], m[1], m[2]], up = [m[4], m[5], m[6]];
+    const a = at.map((v, i) => v - 1.1 * rt[i] - 0.6 * up[i]), b = at.map((v, i) => v - 6 * rt[i] - 3.5 * up[i]);
+    S.paths.ruler = { pts: [a, b], a: 1 };
+    S.labels.push({ p: b, text, anchor: "right", dx: -8, dy: 0 });
+  };
+  // step 0: the two named at once, and what joins them
+  if (step === 0) { magLead("magnet: a 15 mm N40 sphere"); if (typeof magxLabels === "function") magxLabels(S, ["array"], { text: { array: "8 magnetometers read its field" }, at: { array: { anchor: "right", dx: -30, dy: -95 } } }); }
+  // (one label each step, set off what it names: the board's above it, the magnet's by its leader)
+  if (step === 1) { pgShow(S, { arrayOn: 1 }); if (typeof magxLabels === "function") magxLabels(S, ["array"], { text: { array: "8 magnetometers, on the wrist" }, at: { array: { anchor: "right", dx: -30, dy: -95 } } }); }
+  if (step === 2) magLead("a ring magnet: no battery");
 }
 
 // the key terms (content.mjs, terms), a term a click, each one's animation gone at the next unless kept:
@@ -6263,16 +6318,60 @@ function pgMotHand(S, step, st) {
   S.magnets = [{ p: [0.02 + 0.06 * Math.sin(w), -0.04, 0.1 + 0.03 * Math.sin(0.7 * w)], u: pgU0(), m: 3 }];
   // (the camera on the table in front of the hand, right of the text column; the hand's wrist inside the frame)
   S.cam = { t: [-2, 12, 6], az: -0.3, el: 0.42, d: 118, sx: PG_BOX.x + 40, sy: PG_BOX.full };
-  if (step === 1) { pgShow(S, { camera: 1, cameraAt: [-10, 0, 16], cameraAim: [2, 12, 4] }); S.labels.push({ p: [-10, 10, 16], text: "camera", cls: "second", key: "camera", dy: -24 }); S.labels.push({ p: [4, 16, -2], text: "it needs a clear line of sight", cls: "interf", key: "occluded", dy: -40 }); }
-  if (step === 2) { pgShow(S, { imu: 1 }); const h = typeof MAGX !== "undefined" && MAGX.hand ? MAGX.hand.wrist : [10, 14, -4]; if (h) S.labels.push({ p: h, text: "IMU on the wrist", cls: "second", key: "imu", anchor: "right", dx: -30, dy: 30 }); S.labels.push({ p: [0, 4, 8], text: "its estimate drifts away", cls: "interf", key: "drift", dy: 30 }); }
+  if (step === 1) { pgShow(S, { camera: 1, cameraAt: [-10, 0, 16], cameraAim: [2, 12, 4] }); S.labels.push({ p: [-10, 10, 16], text: "camera", cls: "interf", key: "camera", dy: -24 }); S.labels.push({ p: [4, 16, -2], text: "✗ it needs a clear line of sight", cls: "mxneg", key: "occluded", dy: -40 }); }
+  if (step === 2) { pgShow(S, { imu: 1 }); const h = typeof MAGX !== "undefined" && MAGX.hand ? MAGX.hand.wrist : [10, 14, -4]; if (h) S.labels.push({ p: h, text: "IMU on the wrist", cls: "interf", key: "imu", anchor: "right", dx: -30, dy: 30 }); S.labels.push({ p: [0, 4, 8], text: "✗ its estimate drifts away", cls: "mxneg", key: "drift", dy: 30 }); }
+}
+
+// ================================================================ the earlier ways against MagX (a reader, 2026-12-04)
+// "make this case negative, should point out what is a positive case and what is a negative case, using some color,
+// icons"; "make the baselines/bad things separate from the proposed method". One sign on every page that sets them
+// side by side (motivation, gap): an earlier way, or its drawback, in the colour of what goes wrong (C.interf) with a
+// cross; MagX in the accent with a tick. The lines' numbers keep their places: the sign rides on each number's
+// corner (a pseudo-element, so the lines' words stay the paper's). MagX's tick is in motivation's window (step 4).
+if (typeof document !== "undefined" && document.head && !document.getElementById("mx-signs")) {
+  const st = document.createElement("style"); st.id = "mx-signs";
+  st.textContent = [
+    "#motivation .text > .lines li .n, #gap .text > .lines li .n { position: relative; border-color: var(--interf); color: var(--interf); }",
+    "#motivation .text > .lines li.now .n, #gap .text > .lines li.now .n { background: var(--interf); color: var(--bg); }",
+    "#labels .lab.mxneg:not(.coach) { color: var(--bg); background: var(--interf); text-shadow: none; padding: 6px 14px 5px; border-radius: 999px; }",
+    "#motivation .text > .lines li .n::after, #gap .text > .lines li .n::after { content: '\\2717'; position: absolute; right: -11px; top: -9px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 700 15px/1 var(--font); color: var(--bg); background: var(--interf); }",
+  ].join("\n");
+  document.head.appendChild(st);
+}
+// motivation, step 4: the three earlier ways, each with its drawback (the page's own steps 1–3), and below a rule
+// MagX with what it brings (§1: "fully wearable and untethered"; "the nature of magnetic fields allows for LoS
+// resilient and privacy-preserving sensing"); MagX's row comes in last
+const MOT_ROWS = [
+  { ok: false, name: "Camera", why: "needs a clear line of sight; privacy" },
+  { ok: false, name: "Motion sensor (IMU)", why: "small errors add up: it drifts" },
+  { ok: false, name: "Instrumented glove", why: "bulky, and wired to a computer" },
+  { ok: true, name: "MagX", why: "worn, untethered; a magnet's field needs no line of sight" },
+];
+function drawMotCompare(g, { st }, w, h) {
+  const X0 = 64, rowH = Math.min(96, (h - 70) / 4.4), top = 40 + rowH / 2;
+  MOT_ROWS.forEach((r, i) => {
+    const a = r.ok ? smooth((st - 0.6) / 0.6) : 1; if (a <= 0) return;
+    const y = top + i * rowH + (r.ok ? rowH * 0.4 : 0), col = r.ok ? C.accent : C.interf;
+    g.save(); g.globalAlpha = a;
+    if (r.ok) line(g, X0 - 24, y - rowH * 0.7, w - 40, y - rowH * 0.7, C["line-strong"], 2);
+    circle(g, X0, y, 22, col, 2, col);
+    text(g, r.ok ? "\u2713" : "\u2717", X0, y + 9, { size: 26, col: C.bg, weight: 700, align: "center" });
+    text(g, r.name, X0 + 44, y - 6, { size: 28, col: r.ok ? C.accent : C.ink, weight: 700, align: "left" });
+    text(g, r.why, X0 + 44, y + 26, { size: 22, col: r.ok ? C.ink : C.interf, weight: 500, align: "left" });
+    g.restore();
+  });
 }
 
 // ================================================================ the pages
 const PAGES = {
   // the ways before, each alone: the opening (the person), the camera, the IMU, the glove (content.mjs, motivation)
   motivation: {
+    panel: { compare: drawMotCompare },
     update(S, { step, st }) {
       pgHideDevice(S);
+      // step 4: the earlier ways set against MagX in a window (drawMotCompare), the scene gives way (nothing of
+      // MagX's device on this page: references/content.md, "The motivation: the ways before")
+      if (step >= 4) { S.show3d = 0; return; }
       if (!MOT_PERSON && step <= 2) { pgMotHand(S, step, st); return; }
       const J = (R3 && R3.motJoints) || null; // the arm's joints as last posed (a frame behind: the labels' places)
       S.cam = { t: [62, 92, 0], az: -0.62, el: 0.14, d: 470, sx: PG_BOX.x, sy: PG_BOX.full - 30 };
@@ -6283,16 +6382,16 @@ const PAGES = {
         const u = pgEase((st - 0.1) / 3.4);
         S.motArm = motMix(MOT_ARM.rest, MOT_ARM.back, u);
         S.motCam = 1; S.motRay = 1; S.motOcc = u > 0.62 ? 1 : 0;
-        S.labels.push({ p: [MOT.cam[0], MOT.camH + 8, MOT.cam[2]], text: "camera", cls: "second", key: "camera", dy: -24 });
-        if (S.motOcc) S.labels.push({ p: [MOT.person[0] + MOT.chest, J && J.hand ? J.hand[1] + 6 : 100, 0], text: "hand out of sight", cls: "interf", key: "occluded", dx: 44, dy: -46, anchor: "left" });
-        else if (J && J.hand) S.labels.push({ p: J.hand, text: "the hand, seen", cls: "accent", dx: 30, dy: 30, anchor: "left" });
+        S.labels.push({ p: [MOT.cam[0], MOT.camH + 8, MOT.cam[2]], text: "camera", cls: "interf", key: "camera", dy: -24 });
+        if (S.motOcc) S.labels.push({ p: [MOT.person[0] + MOT.chest, J && J.hand ? J.hand[1] + 6 : 100, 0], text: "✗ hand out of sight", cls: "mxneg", key: "occluded", dx: 44, dy: -46, anchor: "left" });
+        else if (J && J.hand) S.labels.push({ p: J.hand, text: "the hand, seen", cls: "", dx: 30, dy: 30, anchor: "left" });
       }
       if (step === 2) {
         // an IMU in a band on the wrist; the wrist's true path and its estimate, drifting apart
         S.motArm = motImuArm(st); S.motImu = 1; S.motTrail = 1; S.motTau = st;
         S.cam = { t: [10, 88, 8], az: -0.62, el: 0.14, d: 400, sx: PG_BOX.x, sy: 538 }; // closer, the head clear of the capsule
-        if (J && J.wrist) S.labels.push({ p: J.wrist, text: "IMU on the wrist", cls: "second", key: "imu", dx: -40, dy: -30, anchor: "right" });
-        if (st > 1.5 && R3 && R3.motEst) S.labels.push({ p: R3.motEst, text: "its estimate drifts away", cls: "interf", key: "drift", dx: 30, dy: 26, anchor: "left" });
+        if (J && J.wrist) S.labels.push({ p: J.wrist, text: "IMU on the wrist", cls: "interf", key: "imu", dx: -40, dy: -30, anchor: "right" });
+        if (st > 1.5 && R3 && R3.motEst) S.labels.push({ p: R3.motEst, text: "✗ its estimate drifts away", cls: "mxneg", key: "drift", dx: 30, dy: 26, anchor: "left" });
         if (st > 1.5 && J && J.wrist) S.labels.push({ p: J.wrist, text: "the true path", cls: "", dx: 30, dy: -40, anchor: "left", a: 0.85 });
       }
       if (step >= 3) {
@@ -6301,8 +6400,8 @@ const PAGES = {
         S.pgDesk = 1; S.pgDeskAt = [30, -6]; S.pgDeskSize = [96, 54]; // the desk they lie on
         S.motFlex = 0.25 * (0.5 - 0.5 * Math.cos((TAU * Math.max(0, st - 0.8)) / 8)); // the fingers bend a little, slowly
         S.cam = { t: [30, 8, -5], az: -0.42, el: 0.6, d: 190, sx: PG_BOX.x + 70, sy: PG_BOX.full - 10 };
-        S.labels.push({ p: (R3 && R3.mot && R3.mot.gloveAt) || [MOT.glove[0], 4, MOT.glove[2]], text: "instrumented glove", cls: "second", key: "glove", dy: -50 }); // (pinned on its electronics box)
-        S.labels.push({ p: (R3 && R3.mot && R3.mot.cableAt) || [MOT.laptop[0] - 14, 1, MOT.laptop[2] + 11], text: "cable to a computer", cls: "interf", key: "cable", dx: 20, dy: -40, anchor: "left" });
+        S.labels.push({ p: (R3 && R3.mot && R3.mot.gloveAt) || [MOT.glove[0], 4, MOT.glove[2]], text: "instrumented glove", cls: "interf", key: "glove", dy: -50 }); // (pinned on its electronics box)
+        S.labels.push({ p: (R3 && R3.mot && R3.mot.cableAt) || [MOT.laptop[0] - 14, 1, MOT.laptop[2] + 11], text: "✗ cable to a computer", cls: "mxneg", key: "cable", dx: 20, dy: -40, anchor: "left" });
       }
     },
   },
@@ -13919,7 +14018,7 @@ const FB_H2C = "https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2can
 const PAGE_THUMBS = {"about":"thumbs/about.jpg","all":"thumbs/all.jpg","c1":"thumbs/c1.jpg","c2":"thumbs/c2.jpg","c3":"thumbs/c3.jpg","c4":"thumbs/c4.jpg","demo":"thumbs/demo.jpg","exp-ablation":"thumbs/exp-ablation.jpg","exp-array":"thumbs/exp-array.jpg","exp-general":"thumbs/exp-general.jpg","exp-kg":"thumbs/exp-kg.jpg","exp-kg2":"thumbs/exp-kg2.jpg","exp-physics":"thumbs/exp-physics.jpg","exp-related":"thumbs/exp-related.jpg","exp-world":"thumbs/exp-world.jpg","explore":"thumbs/explore.jpg","gap":"thumbs/gap.jpg","how":"thumbs/how.jpg","idea":"thumbs/idea.jpg","inuse":"thumbs/inuse.jpg","level-1":"thumbs/level-1.jpg","motivation":"thumbs/motivation.jpg","open":"thumbs/open.jpg","s1":"thumbs/s1.jpg","s2":"thumbs/s2.jpg","s3":"thumbs/s3.jpg","s4":"thumbs/s4.jpg","see":"thumbs/see.jpg","sense2sim":"thumbs/sense2sim.jpg","sim-real":"thumbs/sim-real.jpg","start-2":"thumbs/start-2.jpg","start":"thumbs/start.jpg","terms":"thumbs/terms.jpg","title":"thumbs/title.jpg","use":"thumbs/use.jpg","who":"thumbs/who.jpg"};
 // what each answer says it came from: the simulation (its repository's name, Sense2Sim-<paper>), the kit's version and
 // the kind of reader (as picked on the first page, or the default kind marked "not picked"); tools/site.mjs fills S2S_SITE
-const S2S_SITE = {"name":"Sense2Sim-MagX","kit":"6.0.0-alpha.97","title":"MagX: Wearable, Untethered Hands Tracking with Passive Magnets","url":"https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim-MagX/","build":"20261204T054827","opening":true};
+const S2S_SITE = {"name":"Sense2Sim-MagX","kit":"6.0.0-alpha.97","title":"MagX: Wearable, Untethered Hands Tracking with Passive Magnets","url":"https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim-MagX/","build":"20261204T200507","opening":true};
 const s2sSite = () => S2S_SITE.name || (location.pathname.match(/\/(Sense2Sim-[^/]+)\//) || [])[1] || document.title;
 // (with the page's build: a note names the very version it was written on, so a step moved since can be found; the owner, 2026-11-28)
 const s2sKit = () => [S2S_SITE.kit, S2S_SITE.build].filter(Boolean).join(" · ");
